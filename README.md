@@ -107,8 +107,13 @@ Provides overall and student-wise attendance statistics.
                   │ Attendance /       │
                   │ Reports / Analytics│
                   └────────────────────┘
+
+
+
                   System Workflow
-                  Admin Login
+
+
+Admin Login
      ↓
 Add Student
      ↓
@@ -127,7 +132,12 @@ Check Attendance
 Store Attendance in MySQL
      ↓
 Reports & Analytics
-Project Structure
+
+
+                  Project Structure
+
+
+
 Face_Recognition_Attendance_System/
 │
 ├── app.py
@@ -162,7 +172,12 @@ Face_Recognition_Attendance_System/
 │
 ├── .gitignore
 └── README.md
-Database
+
+
+                   Database
+
+
+
 The project uses MySQL database:
 
 face_attendance_db
