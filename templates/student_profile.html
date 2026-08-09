@@ -1,0 +1,25 @@
+<h2>Attendance History</h2>
+
+<table border="1" cellpadding="10" cellspacing="0" width="100%">
+
+<tr>
+    <th>Date</th>
+    <th>Time</th>
+    <th>Status</th>
+    <th>Mode</th>
+</tr>
+
+{% for row in attendance_history %}
+
+<tr>
+
+    <td>{{ row.attendance_date }}</td>
+    <td>{{ row.attendance_time }}</td>
+    <td>{{ row.status }}</td>
+    <td>{{ row.mode }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Student</title>
+
+    <style>
+
+        *{
+            box-sizing:border-box;
+        }
+
+        body{
+            margin:0;
+            font-family:Arial,Helvetica,sans-serif;
+            background:#f4f6f9;
+            color:#212529;
+        }
+
+        /* Header */
+
+        .header{
+            background:#0d6efd;
+            color:white;
+            padding:25px 35px;
+            text-align:center;
+            box-shadow:0 3px 10px rgba(0,0,0,.15);
+        }
+
+        .header h1{
+            margin:0;
+            font-size:28px;
+        }
+
+        .header p{
+            margin:7px 0 0;
+            opacity:.9;
+        }
+
+        /* Main */
+
+        .container{
+            width:92%;
+            max-width:850px;
+            margin:35px auto;
+        }
+
+        /* Form Card */
+
+        .form-card{
+            background:white;
+            padding:35px;
+            border-radius:15px;
+            box-shadow:0 5px 18px rgba(0,0,0,.12);
+        }
+
+        .form-title{
+            text-align:center;
+            color:#0d6efd;
+            margin-top:0;
+            margin-bottom:8px;
+        }
+
+        .form-subtitle{
+            text-align:center;
+            color:#6c757d;
+            margin-bottom:30px;
+        }
+
+        /* Form */
+
+        .form-grid{
+            display:grid;
+            grid-template-columns:repeat(2,1fr);
+            gap:20px;
+        }
+
+        .form-group{
+            display:flex;
+            flex-direction:column;
+        }
+
+        .form-group.full{
+            grid-column:1 / -1;
+        }
+
+        label{
+            font-weight:bold;
+            color:#343a40;
+            margin-bottom:7px;
+        }
+
+        input,
+        select{
+            width:100%;
+            padding:12px;
+            border:1px solid #ced4da;
+            border-radius:7px;
+            font-size:15px;
+            background:white;
+            outline:none;
+        }
+
+        input:focus,
+        select:focus{
+            border-color:#0d6efd;
+            box-shadow:0 0 0 3px rgba(13,110,253,.12);
+        }
+
+        /* Student ID */
+
+        .student-id{
+            background:#f8f9fa;
+            padding:12px;
+            border-radius:7px;
+            color:#6c757d;
+            font-weight:bold;
+        }
+
+        /* Buttons */
+
+        .buttons{
+            display:flex;
+            justify-content:center;
+            gap:12px;
+            margin-top:30px;
+            flex-wrap:wrap;
+        }
+
+        .update-btn{
+            padding:12px 30px;
+            background:#0d6efd;
+            color:white;
+            border:none;
+            border-radius:8px;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+        }
+
+        .back-btn{
+            padding:12px 30px;
+            background:#343a40;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+            font-weight:bold;
+        }
+
+        .update-btn:hover{
+            background:#0b5ed7;
+        }
+
+        .back-btn:hover{
+            background:#212529;
+        }
+
+        /* Note */
+
+        .note{
+            margin-top:25px;
+            padding:15px;
+            background:#f8f9fa;
+            border-radius:8px;
+            text-align:center;
+            color:#6c757d;
+            font-size:14px;
+        }
+
+        /* Footer */
+
+        .footer{
+            text-align:center;
+            margin-top:30px;
+            color:#6c757d;
+            font-size:14px;
+        }
+
+        /* Mobile */
+
+        @media(max-width:650px){
+
+            .header{
+                padding:20px;
+            }
+
+            .header h1{
+                font-size:23px;
+            }
+
+            .container{
+                width:94%;
+            }
+
+            .form-card{
+                padding:25px 20px;
+            }
+
+            .form-grid{
+                grid-template-columns:1fr;
+            }
+
+            .form-group.full{
+                grid-column:auto;
+            }
+
+            .buttons{
+                display:block;
+            }
+
+            .update-btn,
+            .back-btn{
+                display:block;
+                width:100%;
+                text-align:center;
+                margin-bottom:10px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <h1>✏️ Edit Student</h1>
+
+    <p>Face Recognition Attendance System</p>
+
+</div>
+
+
+<div class="container">
+
+
+<div class="form-card">
+
+
+    <h2 class="form-title">
+        📝 Update Student Details
+    </h2>
+
+
+    <p class="form-subtitle">
+        Modify the student's information and save the changes
+    </p>
+
+
+    <form action="/update_student" method="POST">
+
+
+        <!-- Hidden Student ID -->
+
+        <input
+            type="hidden"
+            name="student_id"
+            value="{{ student.student_id }}">
+
+
+        <div class="form-grid">
+
+
+            <!-- Student ID -->
+
+            <div class="form-group">
+
+                <label>
+                    🆔 Student ID
+                </label>
+
+                <div class="student-id">
+
+                    {{ student.student_id }}
+
+                </div>
+
+            </div>
+
+
+            <!-- Roll No -->
+
+            <div class="form-group">
+
+                <label>
+                    🎓 Roll No
+                </label>
+
+                <input
+                    type="text"
+                    name="roll_no"
+                    value="{{ student.roll_no }}"
+                    required>
+
+            </div>
+
+
+            <!-- Student Name -->
+
+            <div class="form-group">
+
+                <label>
+                    👤 Student Name
+                </label>
+
+                <input
+                    type="text"
+                    name="student_name"
+                    value="{{ student.student_name }}"
+                    required>
+
+            </div>
+
+
+            <!-- Department -->
+
+            <div class="form-group">
+
+                <label>
+                    🏫 Department
+                </label>
+
+                <input
+                    type="text"
+                    name="department"
+                    value="{{ student.department }}"
+                    required>
+
+            </div>
+
+
+            <!-- Year -->
+
+            <div class="form-group">
+
+                <label>
+                    📚 Year
+                </label>
+
+                <input
+                    type="text"
+                    name="year"
+                    value="{{ student.year }}"
+                    required>
+
+            </div>
+
+
+            <!-- Gender -->
+
+            <div class="form-group">
+
+                <label>
+                    ⚧ Gender
+                </label>
+
+                <select name="gender">
+
+                    <option
+                        value="Male"
+                        {% if student.gender == "Male" %}
+                        selected
+                        {% endif %}>
+
+                        Male
+
+                    </option>
+
+                    <option
+                        value="Female"
+                        {% if student.gender == "Female" %}
+                        selected
+                        {% endif %}>
+
+                        Female
+
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Email -->
+
+            <div class="form-group">
+
+                <label>
+                    📧 Email
+                </label>
+
+                <input
+                    type="email"
+                    name="email"
+                    value="{{ student.email }}"
+                    placeholder="Enter Email">
+
+            </div>
+
+
+            <!-- Phone -->
+
+            <div class="form-group full">
+
+                <label>
+                    📱 Phone
+                </label>
+
+                <input
+                    type="text"
+                    name="phone"
+                    value="{{ student.phone }}"
+                    placeholder="Enter Phone Number">
+
+            </div>
+
+
+        </div>
+
+
+        <!-- Buttons -->
+
+        <div class="buttons">
+
+
+            <button
+                type="submit"
+                class="update-btn">
+
+                💾 Update Student
+
+            </button>
+
+
+            <a
+                href="/students"
+                class="back-btn">
+
+                ⬅ Back to Student List
+
+            </a>
+
+
+        </div>
+
+
+    </form>
+
+
+    <div class="note">
+
+        💡 Update the details carefully. The student's face data
+        remains unchanged.
+
+    </div>
+
+
+</div>
+
+
+<div class="footer">
+
+    Face Recognition Attendance System
+    <br>
+    Student Management
+
+</div>
+
+
+</div>
+
+
+</body>
+
+</html>

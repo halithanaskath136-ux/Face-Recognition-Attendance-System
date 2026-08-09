@@ -1,0 +1,36 @@
+# Python
+venv/
+.venv/
+__pycache__/
+**/__pycache__/
+**pycache**/
+*.py[cod]
+
+# Face Recognition Data
+Dataset/
+Trainer/
+models/
+
+# Generated files
+exports/
+reports/
+
+# Environment / Secrets
+.env
+*.env
+
+# Database / Local Data
+*.sql
+*.db
+*.sqlite3
+
+# IDE
+.vscode/
+
+# Temporary files
+*.tmp
+*.log
+
+# OS files
+Thumbs.db
+.DS_Store

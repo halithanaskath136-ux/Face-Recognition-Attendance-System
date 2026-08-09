@@ -1,0 +1,26 @@
+body {
+    background: linear-gradient(135deg, #6A11CB, #2575FC);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
+
+.card {
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.card-body {
+    padding: 40px;
+}
+
+h2 {
+    font-weight: bold;
+}
+
+hr {
+    border: 1px solid #ddd;
+}

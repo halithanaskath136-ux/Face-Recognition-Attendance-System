@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manual Attendance</title>
+
+    <style>
+
+        *{
+            box-sizing:border-box;
+        }
+
+        body{
+            margin:0;
+            font-family:Arial,Helvetica,sans-serif;
+            background:#f4f6f9;
+            color:#212529;
+        }
+
+        /* Header */
+
+        .header{
+            background:#0d6efd;
+            color:white;
+            padding:25px 35px;
+            text-align:center;
+            box-shadow:0 3px 10px rgba(0,0,0,.15);
+        }
+
+        .header h1{
+            margin:0;
+            font-size:28px;
+        }
+
+        .header p{
+            margin:7px 0 0;
+            opacity:.9;
+        }
+
+        /* Main */
+
+        .container{
+            width:92%;
+            max-width:650px;
+            margin:35px auto;
+        }
+
+        /* Card */
+
+        .card{
+            background:white;
+            padding:35px;
+            border-radius:15px;
+            box-shadow:0 5px 18px rgba(0,0,0,.12);
+        }
+
+        .title{
+            text-align:center;
+            color:#0d6efd;
+            margin-top:0;
+            margin-bottom:8px;
+        }
+
+        .subtitle{
+            text-align:center;
+            color:#6c757d;
+            margin-bottom:30px;
+        }
+
+        /* Form */
+
+        .form-group{
+            margin-bottom:22px;
+        }
+
+        label{
+            display:block;
+            font-weight:bold;
+            color:#343a40;
+            margin-bottom:8px;
+        }
+
+        select{
+            width:100%;
+            padding:13px;
+            border:1px solid #ced4da;
+            border-radius:8px;
+            background:white;
+            font-size:15px;
+            outline:none;
+            cursor:pointer;
+        }
+
+        select:focus{
+            border-color:#0d6efd;
+            box-shadow:0 0 0 3px rgba(13,110,253,.12);
+        }
+
+        /* Information box */
+
+        .info-box{
+            background:#f8f9fa;
+            border-left:4px solid #0d6efd;
+            padding:15px;
+            border-radius:7px;
+            margin-bottom:25px;
+            color:#6c757d;
+            font-size:14px;
+            line-height:1.5;
+        }
+
+        /* Submit */
+
+        .submit-btn{
+            width:100%;
+            padding:13px;
+            margin-top:8px;
+            background:#198754;
+            color:white;
+            border:none;
+            border-radius:8px;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:.2s;
+        }
+
+        .submit-btn:hover{
+            background:#157347;
+            transform:translateY(-1px);
+        }
+
+        /* Back */
+
+        .back-btn{
+            display:block;
+            text-align:center;
+            margin-top:18px;
+            padding:12px;
+            background:#343a40;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+            font-weight:bold;
+        }
+
+        .back-btn:hover{
+            background:#212529;
+        }
+
+        /* Warning */
+
+        .warning{
+            margin-top:20px;
+            padding:13px;
+            background:#fff3cd;
+            color:#856404;
+            border:1px solid #ffe69c;
+            border-radius:8px;
+            text-align:center;
+            font-size:13px;
+        }
+
+        /* Footer */
+
+        .footer{
+            text-align:center;
+            margin-top:30px;
+            color:#6c757d;
+            font-size:14px;
+        }
+
+        /* Mobile */
+
+        @media(max-width:600px){
+
+            .header{
+                padding:20px;
+            }
+
+            .header h1{
+                font-size:23px;
+            }
+
+            .container{
+                width:94%;
+                margin-top:25px;
+            }
+
+            .card{
+                padding:25px 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <h1> Manual Attendance</h1>
+
+    <p>Face Recognition Attendance System</p>
+
+</div>
+
+
+<div class="container">
+
+
+<div class="card">
+
+
+    <h2 class="title">
+        Mark Manual Attendance
+    </h2>
+
+
+    <p class="subtitle">
+        Select the student and provide the attendance reason
+    </p>
+
+
+    <div class="info-box">
+
+         Manual attendance should be used only when
+        face recognition attendance cannot be recorded.
+
+    </div>
+
+
+    <form
+        method="POST"
+        action="/save_manual_attendance">
+
+
+        <!-- Student -->
+
+        <div class="form-group">
+
+            <label>
+                👨‍🎓 Select Student
+            </label>
+
+            <select
+                name="student_id"
+                required>
+
+                <option value="">
+                    -- Select Student --
+                </option>
+
+
+                {% for student in students %}
+
+                <option value="{{ student.student_id }}">
+
+                    {{ student.roll_no }} -
+                    {{ student.student_name }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <!-- Reason -->
+
+        <div class="form-group">
+
+            <label>
+                 Attendance Reason
+            </label>
+
+            <select
+                name="reason"
+                required>
+
+                <option value="">
+                    -- Select Reason --
+                </option>
+
+                <option value="Bus Delay">
+                     Bus Delay
+                </option>
+
+                <option value="Medical">
+                     Medical
+                </option>
+
+                <option value="Family Emergency">
+                     Family Emergency
+                </option>
+
+                <option value="College Event">
+                     College Event
+                </option>
+
+                <option value="Sports">
+                     Sports
+                </option>
+
+                <option value="Placement">
+                     Placement
+                </option>
+
+                <option value="Other">
+                     Other
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- Attendance Type -->
+
+        <div class="form-group">
+
+            <label>
+                 Attendance Type
+            </label>
+
+            <select
+                name="mode"
+                required>
+
+                <option value="Manual">
+                     Manual Attendance
+                </option>
+
+                <option value="Admin Override">
+                     Admin Override
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- Submit -->
+
+        <button
+            type="submit"
+            class="submit-btn">
+
+             Mark Attendance
+
+        </button>
+
+
+    </form>
+
+
+    <div class="warning">
+
+         Duplicate attendance for the same student and date
+        will not be recorded.
+
+    </div>
+
+
+    <a
+        href="/dashboard"
+        class="back-btn">
+
+         Back to Dashboard
+
+    </a>
+
+
+</div>
+
+
+<div class="footer">
+
+    Face Recognition Attendance System
+    <br>
+    Manual Attendance Management
+
+</div>
+
+
+</div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Analytics</title>
+
+    <style>
+
+        *{
+            box-sizing:border-box;
+        }
+
+        body{
+            margin:0;
+            font-family:Arial,Helvetica,sans-serif;
+            background:#f4f6f9;
+            color:#212529;
+        }
+
+        /* Header */
+
+        .header{
+            background:#0d6efd;
+            color:white;
+            padding:25px 35px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            box-shadow:0 3px 10px rgba(0,0,0,.15);
+        }
+
+        .header h1{
+            margin:0;
+            font-size:27px;
+        }
+
+        .header p{
+            margin:6px 0 0;
+            opacity:.9;
+        }
+
+        .back-btn{
+            text-decoration:none;
+            background:white;
+            color:#0d6efd;
+            padding:10px 18px;
+            border-radius:7px;
+            font-weight:bold;
+        }
+
+        .back-btn:hover{
+            background:#e9ecef;
+        }
+
+        /* Container */
+
+        .container{
+            width:92%;
+            max-width:1200px;
+            margin:30px auto;
+        }
+
+        /* Student Info */
+
+        .student-info{
+            background:white;
+            padding:25px;
+            border-radius:14px;
+            box-shadow:0 4px 12px rgba(0,0,0,.1);
+            margin-bottom:25px;
+        }
+
+        .student-info h2{
+            margin-top:0;
+            color:#0d6efd;
+        }
+
+        .info-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:15px;
+        }
+
+        .info-item{
+            background:#f8f9fa;
+            padding:15px;
+            border-radius:8px;
+        }
+
+        .info-item strong{
+            display:block;
+            color:#6c757d;
+            margin-bottom:5px;
+            font-size:14px;
+        }
+
+        /* Cards */
+
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+            gap:20px;
+        }
+
+        .card{
+            color:white;
+            padding:25px;
+            border-radius:14px;
+            text-align:center;
+            box-shadow:0 5px 15px rgba(0,0,0,.15);
+            transition:.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-4px);
+        }
+
+        .card h3{
+            margin:0;
+            font-size:17px;
+        }
+
+        .card h1{
+            margin:15px 0 0;
+            font-size:38px;
+        }
+
+        .blue{
+            background:#0d6efd;
+        }
+
+        .green{
+            background:#198754;
+        }
+
+        .orange{
+            background:#fd7e14;
+        }
+
+        .purple{
+            background:#6f42c1;
+        }
+
+        .red{
+            background:#dc3545;
+        }
+
+        /* Last Attendance */
+
+        .last-attendance{
+            background:white;
+            margin-top:25px;
+            padding:25px;
+            border-radius:14px;
+            box-shadow:0 4px 12px rgba(0,0,0,.1);
+        }
+
+        .last-attendance h2{
+            margin-top:0;
+            color:#0d6efd;
+        }
+
+        .last-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:15px;
+        }
+
+        .last-item{
+            padding:18px;
+            background:#f8f9fa;
+            border-radius:8px;
+            text-align:center;
+        }
+
+        .last-item strong{
+            display:block;
+            color:#6c757d;
+            margin-bottom:8px;
+        }
+
+        .last-item span{
+            font-size:19px;
+            font-weight:bold;
+        }
+
+        /* Buttons */
+
+        .buttons{
+            text-align:center;
+            margin-top:30px;
+        }
+
+        .buttons a{
+            display:inline-block;
+            text-decoration:none;
+            padding:12px 24px;
+            margin:8px;
+            border-radius:8px;
+            color:white;
+            font-weight:bold;
+        }
+
+        .back{
+            background:#343a40;
+        }
+
+        .print{
+            background:#0d6efd;
+        }
+
+        .buttons a:hover{
+            opacity:.88;
+        }
+
+        /* Footer */
+
+        .footer{
+            text-align:center;
+            margin-top:40px;
+            padding:20px;
+            color:#6c757d;
+            font-size:14px;
+        }
+
+        /* Mobile */
+
+        @media(max-width:600px){
+
+            .header{
+                display:block;
+                text-align:center;
+                padding:20px;
+            }
+
+            .header h1{
+                font-size:23px;
+            }
+
+            .back-btn{
+                display:inline-block;
+                margin-top:15px;
+            }
+
+            .container{
+                width:94%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <div>
+
+        <h1> Student Analytics</h1>
+
+        <p>Individual Attendance Performance</p>
+
+    </div>
+
+    <a href="/students" class="back-btn">
+         Student List
+    </a>
+
+</div>
+
+
+<div class="container">
+
+
+<!-- STUDENT INFORMATION -->
+
+<div class="student-info">
+
+    <h2> Student Information</h2>
+
+    <div class="info-grid">
+
+        <div class="info-item">
+
+            <strong>Student ID</strong>
+
+            {{ student.student_id }}
+
+        </div>
+
+
+        <div class="info-item">
+
+            <strong>Student Name</strong>
+
+            {{ student.student_name }}
+
+        </div>
+
+
+        {% if student.roll_no %}
+
+        <div class="info-item">
+
+            <strong>Roll Number</strong>
+
+            {{ student.roll_no }}
+
+        </div>
+
+        {% endif %}
+
+
+        {% if student.department %}
+
+        <div class="info-item">
+
+            <strong>Department</strong>
+
+            {{ student.department }}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<!-- ANALYTICS CARDS -->
+
+<div class="cards">
+
+
+    <div class="card blue">
+
+        <h3> Total Attendance</h3>
+
+        <h1>{{ total }}</h1>
+
+    </div>
+
+
+    <div class="card green">
+
+        <h3> Present</h3>
+
+        <h1>{{ present }}</h1>
+
+    </div>
+
+
+    <div class="card orange">
+
+        <h3> Late</h3>
+
+        <h1>{{ late }}</h1>
+
+    </div>
+
+
+    <div class="card purple">
+
+        <h3> Manual Attendance</h3>
+
+        <h1>{{ manual }}</h1>
+
+    </div>
+
+
+    <div class="card red">
+
+        <h3> Attendance Percentage</h3>
+
+        <h1>{{ percentage }}%</h1>
+
+    </div>
+
+
+</div>
+
+
+<!-- LAST ATTENDANCE -->
+
+<div class="last-attendance">
+
+    <h2> Last Attendance</h2>
+
+    {% if last %}
+
+    <div class="last-grid">
+
+        <div class="last-item">
+
+            <strong> Date</strong>
+
+            <span>{{ last.attendance_date }}</span>
+
+        </div>
+
+
+        <div class="last-item">
+
+            <strong> Time</strong>
+
+            <span>{{ last.attendance_time }}</span>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="last-item">
+
+        <strong>No Attendance Records</strong>
+
+        <span>Not Available</span>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- BUTTONS -->
+
+<div class="buttons">
+
+    <a
+        href="/students"
+        class="back">
+
+         Back to Student List
+
+    </a>
+
+
+    <a
+        href="#"
+        class="print"
+        onclick="window.print(); return false;">
+
+         Print Analytics
+
+    </a>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+    Face Recognition Attendance System
+    <br>
+    Student Analytics
+
+</div>
+
+
+</div>
+
+
+</body>
+
+</html>

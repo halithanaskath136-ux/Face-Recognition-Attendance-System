@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Student</title>
+
+    <style>
+
+        *{
+            box-sizing:border-box;
+        }
+
+        body{
+            margin:0;
+            font-family:Arial,Helvetica,sans-serif;
+            background:#f4f6f9;
+            color:#212529;
+        }
+
+        /* Header */
+
+        .header{
+            background:#0d6efd;
+            color:white;
+            padding:25px 35px;
+            text-align:center;
+            box-shadow:0 3px 10px rgba(0,0,0,.15);
+        }
+
+        .header h1{
+            margin:0;
+            font-size:28px;
+        }
+
+        .header p{
+            margin:7px 0 0;
+            opacity:.9;
+        }
+
+        /* Main */
+
+        .container{
+            width:92%;
+            max-width:850px;
+            margin:35px auto;
+        }
+
+        /* Form Card */
+
+        .form-card{
+            background:white;
+            padding:35px;
+            border-radius:15px;
+            box-shadow:0 5px 18px rgba(0,0,0,.12);
+        }
+
+        .form-title{
+            text-align:center;
+            color:#0d6efd;
+            margin-top:0;
+            margin-bottom:8px;
+        }
+
+        .form-subtitle{
+            text-align:center;
+            color:#6c757d;
+            margin-bottom:30px;
+        }
+
+        /* Form Grid */
+
+        .form-grid{
+            display:grid;
+            grid-template-columns:repeat(2,1fr);
+            gap:20px;
+        }
+
+        .form-group{
+            display:flex;
+            flex-direction:column;
+        }
+
+        .form-group.full{
+            grid-column:1 / -1;
+        }
+
+        label{
+            font-weight:bold;
+            margin-bottom:7px;
+            color:#343a40;
+        }
+
+        input,
+        select{
+            width:100%;
+            padding:12px;
+            border:1px solid #ced4da;
+            border-radius:7px;
+            font-size:15px;
+            outline:none;
+            background:white;
+        }
+
+        input:focus,
+        select:focus{
+            border-color:#0d6efd;
+            box-shadow:0 0 0 3px rgba(13,110,253,.12);
+        }
+
+        /* Buttons */
+
+        .buttons{
+            display:flex;
+            justify-content:center;
+            gap:12px;
+            margin-top:30px;
+            flex-wrap:wrap;
+        }
+
+        .save-btn{
+            padding:12px 30px;
+            background:#198754;
+            color:white;
+            border:none;
+            border-radius:8px;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+        }
+
+        .back-btn{
+            padding:12px 30px;
+            background:#343a40;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+            font-weight:bold;
+        }
+
+        .save-btn:hover{
+            background:#157347;
+        }
+
+        .back-btn:hover{
+            background:#212529;
+        }
+
+        /* Note */
+
+        .note{
+            margin-top:25px;
+            padding:15px;
+            background:#f8f9fa;
+            border-radius:8px;
+            text-align:center;
+            color:#6c757d;
+            font-size:14px;
+        }
+
+        /* Footer */
+
+        .footer{
+            text-align:center;
+            margin-top:30px;
+            color:#6c757d;
+            font-size:14px;
+        }
+
+        /* Mobile */
+
+        @media(max-width:650px){
+
+            .header{
+                padding:20px;
+            }
+
+            .header h1{
+                font-size:23px;
+            }
+
+            .container{
+                width:94%;
+            }
+
+            .form-card{
+                padding:25px 20px;
+            }
+
+            .form-grid{
+                grid-template-columns:1fr;
+            }
+
+            .form-group.full{
+                grid-column:auto;
+            }
+
+            .buttons{
+                display:block;
+            }
+
+            .save-btn,
+            .back-btn{
+                display:block;
+                width:100%;
+                text-align:center;
+                margin-bottom:10px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <h1> Student Registration</h1>
+
+    <p>Face Recognition Attendance System</p>
+
+</div>
+
+
+<div class="container">
+
+
+<div class="form-card">
+
+
+    <h2 class="form-title">
+         Add New Student
+    </h2>
+
+
+    <p class="form-subtitle">
+        Enter the student's details below
+    </p>
+
+
+    <form action="/save_student" method="POST">
+
+
+        <div class="form-grid">
+
+
+            <!-- Roll No -->
+
+            <div class="form-group">
+
+                <label>
+                     Roll No
+                </label>
+
+                <input
+                    type="text"
+                    name="roll_no"
+                    placeholder="Enter Roll Number"
+                    required>
+
+            </div>
+
+
+            <!-- Student Name -->
+
+            <div class="form-group">
+
+                <label>
+                     Student Name
+                </label>
+
+                <input
+                    type="text"
+                    name="student_name"
+                    placeholder="Enter Student Name"
+                    required>
+
+            </div>
+
+
+            <!-- Department -->
+
+            <div class="form-group">
+
+                <label>
+                     Department
+                </label>
+
+                <input
+                    type="text"
+                    name="department"
+                    placeholder="e.g. Computer Science"
+                    required>
+
+            </div>
+
+
+            <!-- Year -->
+
+            <div class="form-group">
+
+                <label>
+                     Year
+                </label>
+
+                <input
+                    type="text"
+                    name="year"
+                    placeholder="e.g. III Year"
+                    required>
+
+            </div>
+
+
+            <!-- Gender -->
+
+            <div class="form-group">
+
+                <label>
+                     Gender
+                </label>
+
+                <select name="gender">
+
+                    <option value="Male">
+                        Male
+                    </option>
+
+                    <option value="Female">
+                        Female
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Email -->
+
+            <div class="form-group">
+
+                <label>
+                     Email
+                </label>
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter Email Address">
+
+            </div>
+
+
+            <!-- Phone -->
+
+            <div class="form-group full">
+
+                <label>
+                     Phone
+                </label>
+
+                <input
+                    type="text"
+                    name="phone"
+                    placeholder="Enter Phone Number">
+
+            </div>
+
+
+        </div>
+
+
+        <!-- Buttons -->
+
+        <div class="buttons">
+
+            <button
+                type="submit"
+                class="save-btn">
+
+                 Save Student
+
+            </button>
+
+
+            <a
+                href="/dashboard"
+                class="back-btn">
+
+                 Back to Dashboard
+
+            </a>
+
+        </div>
+
+
+    </form>
+
+
+    <div class="note">
+
+         After saving the student, use
+        <b>Capture Face</b>
+        from the Student List to register the student's face.
+
+    </div>
+
+
+</div>
+
+
+<div class="footer">
+
+    Face Recognition Attendance System
+    <br>
+    Student Registration
+
+</div>
+
+
+</div>
+
+
+</body>
+
+</html>
